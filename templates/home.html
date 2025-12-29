@@ -1,0 +1,98 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>PORTNET</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" type="text/css" href="{% static 'home.css' %}?v=1.2">
+</head>
+<body>
+    <nav class="navbar background">
+        <div class="logo">
+            <img src="https://classe-export.com/wp-content/uploads/2022/10/DFP_portnet.jpg" alt="Logo">
+        </div>
+        <ul class="nav-list" id="nav-list">
+            <li><a href="login/">Login</a></li>
+            <li><a href="service/">Notre service</a></li>
+            <li><a href="actualite/">Actualités</a></li>
+            <li><a href="contact/">Contactez-nous</a></li>
+        </ul>
+        <div class="rightnav">
+            <input type="text" name="search" id="search" placeholder="Recherche...">
+            <button class="btn btn-sm" id="search-btn">🔍</button>
+        </div>
+        <div class="burger" id="burger">
+            <div></div><div></div><div></div>
+        </div>
+    </nav>
+
+    <section class="hero-section">
+        <div class="hero-content">
+            <h1>PORTNET <span class="highlight">Guichet Unique</span></h1>
+            <p>Faciliter les démarches du commerce international et accompagner la compétitivité de la communauté logistique du Maroc.</p>
+            <a href="service/" class="cta-btn">Découvrir nos services</a>
+        </div>
+        <div class="hero-img">
+            <img src="https://img-cdn.pixlr.com/image-generator/history/66a97eba6a8c3e3b8f535e82/f86f85a6-6384-4580-9dcd-687ed9f2f15e/preview.webp" alt="Image hero">
+        </div>
+    </section>
+
+    <section class="service-section">
+        <h2>Notre Service</h2>
+        <div class="service-box">
+            <p>
+                Portnet Maroc est une plateforme numérique qui facilite la gestion des opérations portuaires et logistiques. 
+                Elle offre des services comme la gestion des formalités douanières, le suivi des cargaisons, la gestion des déclarations de transit, et la coordination logistique. 
+                Objectif : simplifier et optimiser les processus, améliorer la transparence et réduire les délais pour tous les acteurs économiques.
+            </p>
+            <img src="https://www.portnet.ma/wp-content/uploads/2021/06/service-client-2.png" alt="Service" class="service-img">
+        </div>
+    </section>
+
+    <section class="contact-section">
+        <div class="contact-content">
+            <h2>Contactez-nous</h2>
+            <p>
+                Nous sommes toujours ravis de vous entendre !<br>
+                Téléphone : <span class="contact-info">0676423567</span><br>
+                Email : <a href="mailto:portnet@gmail.com" class="contact-info">portnet@gmail.com</a><br>
+                Ou via notre <a href="contact/">formulaire de contact</a>.
+            </p>
+        </div>
+        <div class="contact-img">
+            <img src="https://yt3.googleusercontent.com/OYqqndQNB3K64moPk044TdEhPm3LyPMVQeo1S2vA7K15bQD_OfmMdFCUrijmVnmzfDHPFDMQM7k=s900-c-k-c0x00ffffff-no-rj" alt="Contact image">
+        </div>
+    </section>
+
+    <footer class="background">
+        <p class="text-footer">PORTNET : GUICHET UNIQUE</p>
+    </footer>
+
+    <script>
+    // Animation bouton de recherche
+    document.getElementById('search-btn').addEventListener('click', function() {
+        const input = document.getElementById('search');
+        if (input.value.trim() !== '') {
+            this.textContent = '⏳';
+            setTimeout(() => {
+                this.textContent = '🔍';
+                alert('Recherche : ' + input.value);
+                input.value = '';
+            }, 700);
+        } else {
+            input.classList.add('input-shake');
+            setTimeout(() => input.classList.remove('input-shake'), 400);
+        }
+    });
+
+    // Burger menu pour mobile
+    const burger = document.getElementById('burger');
+    const navList = document.getElementById('nav-list');
+    burger.addEventListener('click', () => {
+        navList.classList.toggle('nav-active');
+        burger.classList.toggle('toggle');
+    });
+    </script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PORTNET - Nos Services</title>
+    <link rel="icon" type="image/png" href="https://scontent.fcmn1-3.fna.fbcdn.net/v/t39.30808-6/326760749_549224377145919_6734994306182821629_n.png?_nc_cat=101&ccb=1-7&_nc_sid=6ee11a&_nc_eui2=AeGUJHaLbkjEF-CsR8cGyf80vtMQIdYB4i2-0xAh1gHiLaQTvRQCoK5rB5G9ErvsQ6UM3wBU5nvgkK9-d_MHS-hi&_nc_ohc=z9lLpYwQzMkQ7kNvgF9L7v1&_nc_zt=23&_nc_ht=scontent.fcmn1-3.fna&gid=AZfRuwrZhRtUAZ1ZGiaxeFs&oh=00_AYCm5RuIdGSx4JBlilipfw8i_UkIWW-teRapom1VF0L91Q&oe=66B04E4D" />
+    <link rel="stylesheet" type="text/css" href="{% static 'navbar.css' %}">
+    <link rel="stylesheet" type="text/css" href="{% static 'service.css' %}?v=1.2">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <img src="https://classe-export.com/wp-content/uploads/2022/10/DFP_portnet.jpg" alt="Logo">
+        </div>
+        <ul class="nav-list" id="nav-list">
+            <li><a href="login/">Login</a></li>
+            <li><a href="service/">Notre service</a></li>
+            <li><a href="actualite/">Actualités</a></li>
+            <li><a href="contact/">Contactez-nous</a></li>
+        </ul>
+        <div class="rightnav">
+            <input type="text" name="search" id="search" placeholder="Recherche...">
+            <button class="btn btn-sm" id="search-btn">🔍</button>
+        </div>
+        <div class="burger" id="burger">
+            <div></div><div></div><div></div>
+        </div>
+    </nav>
+
+    <div class="service-container">
+        <div class="service-header">
+            <h1>Nos Services</h1>
+            <p>Découvrez notre gamme complète de services portuaires et logistiques pour faciliter vos opérations commerciales.</p>
+        </div>
+
+        <div class="service-grid">
+            <div class="service-card">
+                <img src="https://www.portnet.ma/sites/default/files/2023-03/portnet-services-1.jpg" alt="Service 1">
+                <h3>Gestion Portuaire</h3>
+                <p>Optimisez vos opérations portuaires avec notre plateforme intégrée de gestion portuaire.</p>
+                <a href="#" class="btn">En savoir plus</a>
+            </div>
+
+            <div class="service-card">
+                <img src="https://www.portnet.ma/sites/default/files/2023-03/portnet-services-2.jpg" alt="Service 2">
+                <h3>Logistique Maritime</h3>
+                <p>Solutions complètes pour la gestion de vos conteneurs et le suivi de vos marchandises.</p>
+                <a href="#" class="btn">En savoir plus</a>
+            </div>
+
+            <div class="service-card">
+                <img src="https://www.portnet.ma/sites/default/files/2023-03/portnet-services-3.jpg" alt="Service 3">
+                <h3>Services Douaniers</h3>
+                <p>Simplifiez vos procédures douanières avec nos services de dédouanement automatisés.</p>
+                <a href="#" class="btn">En savoir plus</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Burger menu pour mobile
+        const burger = document.getElementById('burger');
+        const navList = document.getElementById('nav-list');
+        burger.addEventListener('click', () => {
+            navList.classList.toggle('nav-active');
+            burger.classList.toggle('toggle');
+        });
+
+        // Animation bouton de recherche
+        document.getElementById('search-btn').addEventListener('click', function() {
+            const input = document.getElementById('search');
+            if (input.value.trim() !== '') {
+                this.textContent = '⏳';
+                setTimeout(() => {
+                    this.textContent = '🔍';
+                    alert('Recherche : ' + input.value);
+                    input.value = '';
+                }, 700);
+            }
+        });
+    </script>
+</body>
+</html>

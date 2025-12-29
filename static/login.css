@@ -1,0 +1,128 @@
+:root {
+    --main-blue: #0d47a1;
+    --light-blue: #e3f2fd;
+    --white: #ffffff;
+    --dark-blue: #002171;
+    --accent: #1976d2;
+    --shadow: 0 8px 32px 0 rgba(13, 71, 161, 0.15);
+    --gradient: linear-gradient(135deg, var(--main-blue), var(--accent));
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', 'Roboto', Arial, sans-serif;
+}
+
+body {
+    background: var(--light-blue);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.login {
+    width: 100%;
+    max-width: 450px;
+    margin: 2rem auto;
+    padding: 2.5rem;
+    background: var(--white);
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+}
+
+.login h2 {
+    color: var(--main-blue);
+    font-size: 2rem;
+    font-weight: 600;
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    color: var(--dark-blue);
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 0.8rem 1.2rem;
+    border: 2px solid var(--light-blue);
+    border-radius: 25px;
+    font-size: 1rem;
+    color: var(--dark-blue);
+    transition: all 0.3s ease;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(25, 118, 210, 0.1);
+}
+
+.btn-primary {
+    background: var(--gradient);
+    color: var(--white);
+    border: none;
+    border-radius: 25px;
+    padding: 0.8rem 1.5rem;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    width: 100%;
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+    background: var(--main-blue);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(13, 71, 161, 0.3);
+}
+
+.text-center {
+    text-align: center;
+}
+
+.text-center a {
+    display: inline-block;
+    color: var(--accent);
+    text-decoration: none;
+    margin-top: 1rem;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.text-center a:hover {
+    color: var(--main-blue);
+}
+
+.alert {
+    padding: 1rem;
+    border-radius: 10px;
+    margin-top: 1rem;
+    font-size: 0.9rem;
+}
+
+.alert-danger {
+    background-color: #ffebee;
+    color: #c62828;
+    border: 1px solid #ffcdd2;
+}
+
+@media (max-width: 480px) {
+    .login {
+        margin: 1rem;
+        padding: 1.5rem;
+    }
+
+    .login h2 {
+        font-size: 1.5rem;
+    }
+}

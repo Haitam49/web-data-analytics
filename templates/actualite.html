@@ -1,0 +1,97 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PORTNET - Actualités</title>
+    <link rel="icon" type="image/png" href="https://scontent.fcmn1-3.fna.fbcdn.net/v/t39.30808-6/326760749_549224377145919_6734994306182821629_n.png?_nc_cat=101&ccb=1-7&_nc_sid=6ee11a&_nc_eui2=AeGUJHaLbkjEF-CsR8cGyf80vtMQIdYB4i2-0xAh1gHiLaQTvRQCoK5rB5G9ErvsQ6UM3wBU5nvgkK9-d_MHS-hi&_nc_ohc=z9lLpYwQzMkQ7kNvgF9L7v1&_nc_zt=23&_nc_ht=scontent.fcmn1-3.fna&gid=AZfRuwrZhRtUAZ1ZGiaxeFs&oh=00_AYCm5RuIdGSx4JBlilipfw8i_UkIWW-teRapom1VF0L91Q&oe=66B04E4D" />
+    <link rel="stylesheet" type="text/css" href="{% static 'navbar.css' %}">
+    <link rel="stylesheet" type="text/css" href="{% static 'actualite.css' %}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <img src="https://classe-export.com/wp-content/uploads/2022/10/DFP_portnet.jpg" alt="Logo">
+        </div>
+        <ul class="nav-list" id="nav-list">
+            <li><a href="login/">Login</a></li>
+            <li><a href="service/">Notre service</a></li>
+            <li><a href="actualite/">Actualités</a></li>
+            <li><a href="contact/">Contactez-nous</a></li>
+        </ul>
+        <div class="rightnav">
+            <input type="text" name="search" id="search" placeholder="Recherche...">
+            <button class="btn btn-sm" id="search-btn">🔍</button>
+        </div>
+        <div class="burger" id="burger">
+            <div></div><div></div><div></div>
+        </div>
+    </nav>
+
+    <div class="news-container">
+        <div class="news-header">
+            <h1>Actualités</h1>
+            <p>Restez informé des dernières nouvelles et développements dans le secteur portuaire et logistique.</p>
+        </div>
+
+        <div class="news-grid">
+            <div class="news-card">
+                <img src="https://www.portnet.ma/sites/default/files/2023-03/portnet-news-1.jpg" alt="Actualité 1" class="news-image">
+                <div class="news-content">
+                    <span class="news-category">Innovation</span>
+                    <div class="news-date">15 Mars 2024</div>
+                    <h3 class="news-title">Lancement de la nouvelle plateforme PortNet 2.0</h3>
+                    <p class="news-excerpt">Une nouvelle version de notre plateforme avec des fonctionnalités améliorées pour une meilleure expérience utilisateur.</p>
+                    <a href="#" class="read-more">Lire la suite</a>
+                </div>
+            </div>
+
+            <div class="news-card">
+                <img src="https://www.portnet.ma/sites/default/files/2023-03/portnet-news-2.jpg" alt="Actualité 2" class="news-image">
+                <div class="news-content">
+                    <span class="news-category">Événement</span>
+                    <div class="news-date">10 Mars 2024</div>
+                    <h3 class="news-title">PortNet participe au Salon International de la Logistique</h3>
+                    <p class="news-excerpt">Notre équipe sera présente pour présenter nos dernières innovations en matière de solutions logistiques.</p>
+                    <a href="#" class="read-more">Lire la suite</a>
+                </div>
+            </div>
+
+            <div class="news-card">
+                <img src="https://www.portnet.ma/sites/default/files/2023-03/portnet-news-3.jpg" alt="Actualité 3" class="news-image">
+                <div class="news-content">
+                    <span class="news-category">Partnership</span>
+                    <div class="news-date">5 Mars 2024</div>
+                    <h3 class="news-title">Nouveau partenariat stratégique avec les ports méditerranéens</h3>
+                    <p class="news-excerpt">Signature d'un accord de collaboration pour renforcer l'efficacité des opérations portuaires en Méditerranée.</p>
+                    <a href="#" class="read-more">Lire la suite</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Burger menu pour mobile
+        const burger = document.getElementById('burger');
+        const navList = document.getElementById('nav-list');
+        burger.addEventListener('click', () => {
+            navList.classList.toggle('nav-active');
+            burger.classList.toggle('toggle');
+        });
+
+        // Animation bouton de recherche
+        document.getElementById('search-btn').addEventListener('click', function() {
+            const input = document.getElementById('search');
+            if (input.value.trim() !== '') {
+                this.textContent = '⏳';
+                setTimeout(() => {
+                    this.textContent = '🔍';
+                    alert('Recherche : ' + input.value);
+                    input.value = '';
+                }, 700);
+            }
+        });
+    </script>
+</body>
+</html>

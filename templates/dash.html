@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="icon" type="image/png" href="https://scontent.fcmn1-3.fna.fbcdn.net/v/t39.30808-6/326760749_549224377145919_6734994306182821629_n.png?_nc_cat=101&ccb=1-7&_nc_sid=6ee11a&_nc_eui2=AeGUJHaLbkjEF-CsR8cGyf80vtMQIdYB4i2-0xAh1gHiLaQTvRQCoK5rB5G9ErvsQ6UM3wBU5nvgkK9-d_MHS-hi&_nc_ohc=z9lLpYwQzMkQ7kNvgF9L7v1&_nc_zt=23&_nc_ht=scontent.fcmn1-3.fna&gid=AZfRuwrZhRtUAZ1ZGiaxeFs&oh=00_AYCm5RuIdGSx4JBlilipfw8i_UkIWW-teRapom1VF0L91Q&oe=66B04E4D" />
+    <meta charset="UTF-8">
+    <title>Dashboard</title>
+    <style>
+    .texte1 {
+     font-family: "Arial Black, Gadget, sans-serif";
+     font-size: 15px;
+     font-weight: bold;
+    }
+    body{
+        background-color: #fff;
+    }
+    
+    header {
+    background: linear-gradient(45deg, red, blue);
+    color: #fff;
+    padding: 10px 0;
+    width: 100%;
+    text-align: center;
+    }
+    .flex-container {
+    display: flex;
+    justify-content: space-between; /* Pour espacement équitable entre les items */
+     }
+
+    .flex-item {
+    flex: 1; /* Pour que chaque item prenne autant d'espace */
+    margin-right: 20px; /* Marge entre les items (ajustez selon vos besoins) */
+     }
+
+        
+    </style>
+</head>
+<body>
+    <header>
+       
+        <h2>DASHBOARD</h2>
+    </header>
+
+    <div class="flex-container">
+        
+        <!-- Conteneur pour fig4 et fig5 côte à côte -->
+         <div class="flex-item">
+            {{ DSP|safe }}
+            <p class="texte1">Le graphique montre la moyenne des délais de séjour pour chaque pays de chargement. Chaque barre représente un pays de
+                 chargement spécifique, et la hauteur de la barre indique la durée moyenne (en jours) pendant laquelle les marchandises
+                  restent au port avant d'être traitées ou expédiées. Cette visualisation permet de comparer efficacement
+                   les performances des différents pays en termes de gestion du temps de séjour des marchandises.
+            </p>
+        </div>
+        <div class="flex-item">
+            {{ plot_div|safe }}
+            <p class="texte1"> Le graphique montre la moyenne des délais de séjour pour chaque port de chargement. 
+                Chaque barre représente un port de chargement spécifique, et la hauteur de la barre indique
+                la durée moyenne (en jours) pendant laquelle les marchandises restent au port avant d'être
+                traitées ou expédiées. Cette visualisation permet de comparer efficacement les performances
+                des différents ports en termes de gestion du temps de séjour des marchandises.</p>
+        </div>
+ </div>
+
+
+     <!-- Autres graphiques empilés verticalement -->
+  <div class="flex-container">
+       <div class="flex-item">
+         {{ DS|safe }}
+         <p class="texte1"> Chaque barre de l'histogramme représente une plage de délais de séjour (en jours), et la hauteur de la barre
+             indique le nombre de cas (ou fréquences) où les délais de séjour tombent dans cette plage. Cette visualisation 
+             permet de comprendre la répartition des délais de séjour des marchandises, en identifiant les valeurs les plus 
+             fréquentes et en observant la dispersion ou la variabilité des délais de séjour dans les données.</p>
+      </div>
+
+       <div class="flex-item">
+         {{ DPP|safe }}
+         <p class="texte1"> Le graphique montre les délais moyens de pointage pour chaque pays de chargement. Chaque barre représente un pays
+            de chargement spécifique, et la hauteur de la barre indique le délai moyen (en jours) nécessaire pour le pointage
+            des marchandises dans ce pays. Cette visualisation permet de comparer les performances des différents pays en
+            termes de rapidité de pointage des marchandises.
+         </p>
+       </div>
+    </div>
+
+
+
+
+  <div>
+        {{ EI|safe }}
+        <p class="texte1"> 
+            Le graphique montre la répartition des enregistrements par importateur en visualisant la corrélation entre les délais
+            de pointage et les délais de séjour. Chaque point du graphique représente un enregistrement, avec l'axe des abscisses
+            indiquant les délais de pointage et l'axe des ordonnées indiquant les délais de séjour. Cette visualisation permet
+            de voir comment les délais de pointage et les délais de séjour sont liés, et d'identifier d'éventuels modèles
+            ou tendances dans les données.
+        </p>
+    </div>
+  <div>
+        {{ PT|safe }}
+        <p class="texte1">
+            Le graphique montre le nombre de pointages pour chaque terminal. Chaque barre représente un terminal spécifique,
+            et la hauteur de la barre indique le nombre total de pointages enregistrés pour ce terminal. Cette visualisation
+            permet de comparer le volume de pointages entre les différents terminaux et d'identifier lesquels sont les plus
+             ou les moins utilisés.
+        </p>
+    </div>
+  
+    <div>
+        {{ DPV|safe }}
+        <p class="texte1">
+            Le graphique montre les délais de pointage en fonction des dates de validation. Chaque point du graphique représente
+            un enregistrement, avec l'axe des abscisses indiquant les dates de validation et l'axe des ordonnées indiquant les
+            délais de pointage associés. Cette visualisation permet d'examiner comment les délais de pointage varient en
+            fonction des dates de validation, et d'identifier d'éventuelles tendances ou variations dans les délais de pointage 
+            au fil du temps.
+        </p>
+    </div>
+
+</body>
+</html>

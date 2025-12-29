@@ -1,0 +1,80 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PORTNET - Login</title>
+    <link rel="icon" type="image/png" href="https://scontent.fcmn1-3.fna.fbcdn.net/v/t39.30808-6/326760749_549224377145919_6734994306182821629_n.png?_nc_cat=101&ccb=1-7&_nc_sid=6ee11a&_nc_eui2=AeGUJHaLbkjEF-CsR8cGyf80vtMQIdYB4i2-0xAh1gHiLaQTvRQCoK5rB5G9ErvsQ6UM3wBU5nvgkK9-d_MHS-hi&_nc_ohc=z9lLpYwQzMkQ7kNvgF9L7v1&_nc_zt=23&_nc_ht=scontent.fcmn1-3.fna&gid=AZfRuwrZhRtUAZ1ZGiaxeFs&oh=00_AYCm5RuIdGSx4JBlilipfw8i_UkIWW-teRapom1VF0L91Q&oe=66B04E4D" />
+    <link rel="stylesheet" type="text/css" href="{% static 'navbar.css' %}">
+    <link rel="stylesheet" type="text/css" href="{% static 'login.css' %}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <img src="https://classe-export.com/wp-content/uploads/2022/10/DFP_portnet.jpg" alt="Logo">
+        </div>
+        <ul class="nav-list" id="nav-list">
+            <li><a href="login/">Login</a></li>
+            <li><a href="service/">Notre service</a></li>
+            <li><a href="actualite/">Actualités</a></li>
+            <li><a href="contact/">Contactez-nous</a></li>
+        </ul>
+        <div class="rightnav">
+            <input type="text" name="search" id="search" placeholder="Recherche...">
+            <button class="btn btn-sm" id="search-btn">🔍</button>
+        </div>
+        <div class="burger" id="burger">
+            <div></div><div></div><div></div>
+        </div>
+    </nav>
+
+    <div class="login">
+        <h2>Connexion</h2>
+        <form method="post">
+            {% csrf_token %}
+            <div class="form-group">
+                {{ form.username.label_tag }}
+                {{ form.username }}
+            </div>
+            <div class="form-group">
+                {{ form.password.label_tag }}
+                {{ form.password }}
+            </div>
+            <div class="form-group text-center">
+                <input type="submit" value="Se connecter" class="btn btn-primary">
+                <div></div>
+                <a href="{% url 'SECONDPAGE' %}">Je n'ai pas de compte</a>
+            </div>
+            {% if form.errors %}
+                <div class="alert alert-danger">
+                    {{ form.errors }}
+                </div>
+            {% endif %}
+        </form>
+    </div>
+
+    <script>
+        // Burger menu pour mobile
+        const burger = document.getElementById('burger');
+        const navList = document.getElementById('nav-list');
+        burger.addEventListener('click', () => {
+            navList.classList.toggle('nav-active');
+            burger.classList.toggle('toggle');
+        });
+
+        // Animation bouton de recherche
+        document.getElementById('search-btn').addEventListener('click', function() {
+            const input = document.getElementById('search');
+            if (input.value.trim() !== '') {
+                this.textContent = '⏳';
+                setTimeout(() => {
+                    this.textContent = '🔍';
+                    alert('Recherche : ' + input.value);
+                    input.value = '';
+                }, 700);
+            }
+        });
+    </script>
+</body>
+</html>
